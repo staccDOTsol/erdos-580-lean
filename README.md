@@ -1,3 +1,5 @@
+> **Support independent research (one-time or monthly):** [Sponsor on GitHub Sponsors](https://github.com/sponsors/staccDOTsol)
+
 # erdos-580-lean
 
 Standalone zero-Mathlib Lean 4.37.1 formalization proving the unconditional minimum-degree core lemma, greedy rooted tree embedding, sharp star embedding, and the exact `1/4`-of-`k` (`1/8`-of-`n` for Loebl) tree-containment bounds for Erdos Problem #580 (Loebl's `n/2-n/2-n/2` conjecture / Komlos-Sos conjecture).
