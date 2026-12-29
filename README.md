@@ -28,6 +28,7 @@ Toolchain: Lean `4.37.1`.
 
 ```sh
 lean -DautoImplicit=false Erdos580.lean
+lean -DautoImplicit=false Erdos580Sharp.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
@@ -40,6 +41,16 @@ Axiom audit output (all 5/5 theorems):
 - `Erdos580.erdos580_loebl_one_eighth`: `[propext, Classical.choice, Quot.sound]`
 
 No `sorry`, no `native_decide`, no custom axioms, no Mathlib, and no warnings.
+
+## Additional File: `Erdos580Sharp.lean`
+
+Sharp degeneracy-peeling upgrade improving `4 * (d - 1) < k` (`1/4` Komlos-Sos, `1/8` Loebl) to `3 * (d - 1) <= k` (`1/3` Komlos-Sos, `1/6` Loebl), which is asymptotically sharp for minimum-degree cores (`5/5` theorems strictly `[propext, Classical.choice, Quot.sound]`, `import Init` only, zero Mathlib, zero `Std` imports):
+
+- `Erdos580Sharp.erdos580_degen_big_deg_bound`: for any nonempty `(d - 1)`-degenerate `H` (`1 <= d`), `sumBigDegIn G isBig H <= (H.length + (H.filter isBig).length - 1) * (d - 1)`.
+- `Erdos580Sharp.erdos580_exists_min_deg_subgraph_third`: for `2 <= d`, `1 <= n`, `n <= 2 * |Big|`, and `3 * (d - 1) <= k`, `G` contains a nonempty induced subgraph `K` with minimum degree `>= d`.
+- `Erdos580Sharp.erdos580_komlos_sos_third`: for all `n >= 1`, all simple graphs `G`, all `k`, and all rooted trees `T` with `3 <= T.size` and `3 * (T.size - 2) <= k`, `T` embeds injectively into `G`.
+- `Erdos580Sharp.erdos580_loebl_one_sixth`: exact Loebl specialization (`6 * (T.size - 2) <= n` for `3 <= T.size`).
+- `Erdos580Sharp.erdos580_third_near_tight_example`: explicit `combedP4` witness (`n = 8`, `|Big| = 4`, `sumBigDeg = 10 = (3 * 4 - 2) * 1`).
 
 ## License
 
